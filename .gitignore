@@ -11,3 +11,7 @@
 !/storage/logs/.gitignore
 .DS_Store
 Thumbs.db
+
+/.workbuddy-ai
+
+/.workbuddy-ai
