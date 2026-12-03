@@ -1,0 +1,13 @@
+/target
+/node_modules
+/public/build
+/bootstrap/ssr
+/.env
+/storage/app/private/*
+!/storage/app/private/.gitignore
+/storage/framework/sessions/*
+!/storage/framework/sessions/.gitignore
+/storage/logs/*
+!/storage/logs/.gitignore
+.DS_Store
+Thumbs.db
