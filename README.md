@@ -296,6 +296,7 @@ Detail kolom, indeks, dan alasan pemilihannya: [docs/DATABASE.md](docs/DATABASE.
 | [docs/ARSITEKTUR.md](docs/ARSITEKTUR.md) | Struktur folder, alur permintaan, pola handler, sistem desain |
 | [docs/DATABASE.md](docs/DATABASE.md) | Skema tiap tabel, relasi, indeks, migrasi, seeder |
 | [docs/FITUR.md](docs/FITUR.md) | Alur tiap fitur, rumus nilai, aturan validasi |
+| [docs/LARAVEL-RUST.md](docs/LARAVEL-RUST.md) | Catatan API Laravel Rust 0.1.5, jebakan, dan daftar galat yang pernah muncul |
 
 ## Catatan pengembangan
 
