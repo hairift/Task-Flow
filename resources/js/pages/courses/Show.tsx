@@ -113,7 +113,7 @@ export default function CourseShow({ course, computation, tasks, documents, quiz
             />
 
             <div className="grid gap-4 lg:grid-cols-[1.55fr_1fr]">
-                <div className="space-y-4">
+                <div className="min-w-0 space-y-4">
                     <section className="surface overflow-hidden">
                         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line-soft px-5 py-4">
                             <div>
@@ -143,51 +143,53 @@ export default function CourseShow({ course, computation, tasks, documents, quiz
                                 description="Tambahkan tugas, UTS, dan UAS beserta bobotnya agar IP bisa dihitung."
                             />
                         ) : (
-                            <table className="table-base">
-                                <thead>
-                                    <tr>
-                                        <th className="pl-5">Komponen</th>
-                                        <th>Jenis</th>
-                                        <th className="text-right">Bobot</th>
-                                        <th className="text-right">Nilai</th>
-                                        <th className="pr-5 text-right">Aksi</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {computation.components.map((component) => (
-                                        <tr key={component.id}>
-                                            <td className="pl-5 font-semibold text-ink-900">{component.name}</td>
-                                            <td>
-                                                <span className="badge badge-neutral">{component.kind_label}</span>
-                                            </td>
-                                            <td className="tnum text-right">{component.weight}%</td>
-                                            <td className="tnum text-right font-semibold">
-                                                {component.score !== null ? formatScore(component.score) : '—'}
-                                            </td>
-                                            <td className="pr-5">
-                                                <div className="flex items-center justify-end gap-1">
-                                                    <button
-                                                        type="button"
-                                                        className="btn-icon size-8"
-                                                        onClick={() => startEdit(component)}
-                                                        title="Ubah komponen"
-                                                    >
-                                                        <Pencil className="size-3.5" />
-                                                    </button>
-                                                    <button
-                                                        type="button"
-                                                        className="btn-icon size-8 text-danger hover:bg-danger-soft"
-                                                        onClick={() => router.delete(`/komponen/${component.id}`, { preserveScroll: true })}
-                                                        title="Hapus komponen"
-                                                    >
-                                                        <Trash2 className="size-3.5" />
-                                                    </button>
-                                                </div>
-                                            </td>
+                            <div className="overflow-x-auto">
+                                <table className="table-base sm:min-w-[520px]">
+                                    <thead>
+                                        <tr>
+                                            <th className="pl-5">Komponen</th>
+                                            <th className="hidden sm:table-cell">Jenis</th>
+                                            <th className="text-right">Bobot</th>
+                                            <th className="text-right">Nilai</th>
+                                            <th className="pr-5 text-right">Aksi</th>
                                         </tr>
-                                    ))}
-                                </tbody>
-                            </table>
+                                    </thead>
+                                    <tbody>
+                                        {computation.components.map((component) => (
+                                            <tr key={component.id}>
+                                                <td className="pl-5 font-semibold text-ink-900">{component.name}</td>
+                                                <td className="hidden sm:table-cell">
+                                                    <span className="badge badge-neutral">{component.kind_label}</span>
+                                                </td>
+                                                <td className="tnum text-right">{component.weight}%</td>
+                                                <td className="tnum text-right font-semibold">
+                                                    {component.score !== null ? formatScore(component.score) : '—'}
+                                                </td>
+                                                <td className="pr-5">
+                                                    <div className="flex items-center justify-end gap-1">
+                                                        <button
+                                                            type="button"
+                                                            className="btn-icon size-8"
+                                                            onClick={() => startEdit(component)}
+                                                            title="Ubah komponen"
+                                                        >
+                                                            <Pencil className="size-3.5" />
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            className="btn-icon size-8 text-danger hover:bg-danger-soft"
+                                                            onClick={() => router.delete(`/komponen/${component.id}`, { preserveScroll: true })}
+                                                            title="Hapus komponen"
+                                                        >
+                                                            <Trash2 className="size-3.5" />
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        ))}
+                                        </tbody>
+                                </table>
+                            </div>
                         )}
 
                         <div className="border-t border-line-soft bg-paper/40 px-5 py-4">
@@ -298,7 +300,7 @@ export default function CourseShow({ course, computation, tasks, documents, quiz
                     </section>
                 </div>
 
-                <div className="space-y-4">
+                <div className="min-w-0 space-y-4">
                     <section className="surface p-5">
                         <p className="section-title text-[16px]">Ringkasan</p>
 

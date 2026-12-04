@@ -47,7 +47,7 @@ export default function Welcome() {
         <>
             <Head title="TaskFlow — ruang kerja mahasiswa" />
 
-            <div className="min-h-screen bg-paper">
+            <div className="min-h-screen overflow-x-clip bg-paper">
                 <header className="mx-auto flex h-20 w-full max-w-[1120px] items-center px-5 sm:px-8">
                     <Link href="/" className="flex items-center gap-2.5">
                         <Logo className="h-10" markOnly />
@@ -126,10 +126,10 @@ export default function Welcome() {
 
                                     <div className="mt-4 grid grid-cols-2 gap-2.5">
                                         {[
-                                            { label: 'Tugas terbuka', value: '7', icon: ListChecks },
-                                            { label: 'Jatuh tempo', value: '2', icon: CalendarClock },
-                                            { label: 'IP semester', value: '3,68', icon: GraduationCap },
-                                            { label: 'Rata-rata kuis', value: '84%', icon: ClipboardCheck },
+                                            { label: 'Tugas terbuka', value: '8', icon: ListChecks },
+                                            { label: 'Jatuh tempo', value: '1', icon: CalendarClock },
+                                            { label: 'IP semester', value: '4,00', icon: GraduationCap },
+                                            { label: 'Rata-rata kuis', value: '86%', icon: ClipboardCheck },
                                         ].map((stat) => (
                                             <div key={stat.label} className="rounded-xl bg-white/[0.06] p-3">
                                                 <stat.icon className="size-3.5 text-white/40" />

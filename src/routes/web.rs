@@ -46,6 +46,7 @@ pub fn routes(route: &mut Router) {
         route.post("/materi", documents::store);
         route.get("/materi/{document}", documents::show);
         route.get("/materi/{document}/unduh", documents::download);
+        route.get("/materi/{document}/lihat", documents::preview);
         route.delete("/materi/{document}", documents::destroy);
 
         route.get("/kuis", quizzes::index);

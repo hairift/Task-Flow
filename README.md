@@ -76,8 +76,10 @@ mencatat tugas, menghitung nilai, menyimpan materi, dan berlatih soal.
 
 - Unggah PDF, DOC/DOCX, PPT/PPTX, XLS/XLSX, CSV, TXT, dan gambar sampai 10 MB.
 - Berkas disimpan per pengguna di disk `local`, nama asli dipertahankan untuk unduhan.
+- **Pratinjau langsung di peramban** untuk PDF, gambar, TXT, dan CSV — tanpa perlu mengunduh dulu.
+  Berkas kantor (DOCX/XLSX/PPTX) menampilkan ajakan mengunduh karena peramban tidak bisa merendernya.
 - Dikelompokkan per mata kuliah, dengan pencarian judul/nama berkas dan penyaring jenis berkas.
-- Unduhan melewati pemeriksaan kepemilikan, jadi tautan berkas pengguna lain tidak bisa ditebak.
+- Unduhan dan pratinjau melewati pemeriksaan kepemilikan, jadi tautan berkas pengguna lain tidak bisa ditebak.
 
 ### 4. Kuis latihan
 
@@ -123,9 +125,27 @@ mencatat tugas, menghitung nilai, menyimpan materi, dan berlatih soal.
 | --- | --- |
 | ![Detail kuis](docs/screenshots/14-kuis-detail.png) | ![Kerjakan kuis](docs/screenshots/15-kuis-kerjakan.png) |
 
-| Profil dan pengaturan | Daftar akun |
+| Pratinjau materi | Profil dan pengaturan |
 | --- | --- |
-| ![Profil](docs/screenshots/16-profil.png) | ![Daftar](docs/screenshots/03-daftar.png) |
+| ![Pratinjau materi](docs/screenshots/12b-materi-detail.png) | ![Profil](docs/screenshots/16-profil.png) |
+
+| Daftar akun |
+| --- |
+| ![Daftar](docs/screenshots/03-daftar.png) |
+
+### Tampilan responsif
+
+Tata letak diuji pada 390 px (ponsel), 768 px (tablet), dan 1440 px (desktop). Di layar kecil
+sidebar berubah menjadi laci geser, tabel nilai menyembunyikan kolom sekunder, dan pratinjau
+berkas memberi jalan pintas ke tab baru.
+
+| Ponsel — dasbor | Ponsel — tugas |
+| --- | --- |
+| ![Dasbor ponsel](docs/screenshots/mobile-dasbor.png) | ![Tugas ponsel](docs/screenshots/mobile-tugas.png) |
+
+| Tablet — dasbor | Tablet — nilai |
+| --- | --- |
+| ![Dasbor tablet](docs/screenshots/tablet-dasbor.png) | ![Nilai tablet](docs/screenshots/tablet-nilai.png) |
 
 ## Teknologi
 
@@ -225,11 +245,22 @@ dan `vp dev` (Vite, hot reload untuk React dan CSS).
 
 ## Akun demo
 
-Seeder membuat satu akun berisi 5 mata kuliah, 16 komponen nilai, 11 tugas, 2 materi, dan 2 kuis:
+Seeder membuat satu akun berisi 5 mata kuliah, 17 komponen nilai, 11 tugas, 3 materi, dan 2 kuis.
+Semua komponen yang sudah dinilai berada di atas 85, jadi IP semester tampil **4,00**.
 
 | Surel | Kata sandi |
 | --- | --- |
 | `arif@taskflow.test` | `password` |
+
+Data mata kuliah yang dipakai:
+
+| Mata kuliah | Kode | SKS | Dosen | Ruang |
+| --- | --- | --- | --- | --- |
+| Pemrograman Berorientasi Objek | IF3221 | 3 | Hilman Lesmana, S.T., M.S.F. | HUB-205 |
+| Sistem Basis Data | IF3232 | 3 | Petrus Sokibi, S.Kom., M.Kom. | 202 |
+| Analisis dan Desain Perangkat Lunak | IF3111 | 3 | Ridho Taufiq Subagio, S.T., M.Kom. | HUB-205 |
+| Administrasi Jaringan | IF3141 | 2 | Unang Solihin, M.Kom. | 202 |
+| Kecerdasan Buatan | IF3271 | 3 | Marsani Asfi, S.Si., M.Si. | Auditorium |
 
 ## Perintah yang sering dipakai
 
@@ -316,4 +347,4 @@ Detail kolom, indeks, dan alasan pemilihannya: [docs/DATABASE.md](docs/DATABASE.
 - Repositori: [hairift/Task-Flow](https://github.com/hairift/Task-Flow)
 
 Logo dan maskot TaskFlow dibuat khusus untuk proyek ini — berkas aslinya tersedia di
-[`docs/assets/logo-taskflow.png`](docs/assets/logo-taskflow.png).
+[`docs/assets/logo-taskflow-transparan.png`](docs/assets/logo-taskflow-transparan.png).

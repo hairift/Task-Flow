@@ -208,32 +208,38 @@ export default function GradesIndex({
                                                         </Link>
                                                     </p>
                                                 ) : (
-                                                    <table className="table-base">
-                                                        <thead>
-                                                            <tr>
-                                                                <th className="pt-3">Komponen</th>
-                                                                <th className="pt-3">Jenis</th>
-                                                                <th className="pt-3 text-right">Bobot</th>
-                                                                <th className="pt-3 text-right">Nilai</th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                            {course.components.map((component) => (
-                                                                <tr key={component.id}>
-                                                                    <td className="font-medium text-ink-800">{component.name}</td>
-                                                                    <td className="text-[12px] text-ink-500">
-                                                                        {component.kind_label}
-                                                                    </td>
-                                                                    <td className="tnum text-right">{component.weight}%</td>
-                                                                    <td className="tnum text-right font-semibold">
-                                                                        {component.score !== null
-                                                                            ? formatScore(component.score)
-                                                                            : '—'}
-                                                                    </td>
+                                                    <div className="overflow-x-auto">
+                                                        <table className="table-base min-w-[420px]">
+                                                            <thead>
+                                                                <tr>
+                                                                    <th className="pt-3">Komponen</th>
+                                                                    <th className="pt-3">Jenis</th>
+                                                                    <th className="pt-3 text-right">Bobot</th>
+                                                                    <th className="pt-3 text-right">Nilai</th>
                                                                 </tr>
-                                                            ))}
-                                                        </tbody>
-                                                    </table>
+                                                            </thead>
+                                                            <tbody>
+                                                                {course.components.map((component) => (
+                                                                    <tr key={component.id}>
+                                                                        <td className="font-medium text-ink-800">
+                                                                            {component.name}
+                                                                        </td>
+                                                                        <td className="text-[12px] text-ink-500">
+                                                                            {component.kind_label}
+                                                                        </td>
+                                                                        <td className="tnum text-right">
+                                                                            {component.weight}%
+                                                                        </td>
+                                                                        <td className="tnum text-right font-semibold">
+                                                                            {component.score !== null
+                                                                                ? formatScore(component.score)
+                                                                                : '—'}
+                                                                        </td>
+                                                                    </tr>
+                                                                ))}
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
                                                 )}
                                             </div>
                                         )}

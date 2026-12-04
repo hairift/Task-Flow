@@ -46,6 +46,7 @@ Semua rute halaman memakai metode `GET`; aksi formulir memakai `POST`, `PUT`, `P
 | POST | `/materi` | `documents::store` |
 | GET | `/materi/{document}` | `documents::show` |
 | GET | `/materi/{document}/unduh` | `documents::download` |
+| GET | `/materi/{document}/lihat` | `documents::preview` |
 | DELETE | `/materi/{document}` | `documents::destroy` |
 | GET | `/kuis` | `quizzes::index` |
 | GET | `/kuis/baru` | `quizzes::create` |
@@ -215,6 +216,16 @@ kolom `original_name` untuk dipakai saat mengunduh.
 - Jenis berkas ditentukan dari ekstensi nama asli, bukan dari MIME yang bisa dipalsukan.
 - Unduhan memakai `storage::download(...).name(original_name)` sehingga peramban menyimpan berkas
   dengan nama yang dikenali pengguna.
+
+### Pratinjau
+
+- `GET /materi/{document}/lihat` menyajikan berkas dengan `Content-Disposition: inline`.
+- Tipe konten diambil dari `preview_mime()`: MIME tersimpan dipakai bila spesifik, kalau tidak
+  ekstensi berkas jadi cadangan (misalnya unggahan yang terkirim sebagai `application/octet-stream`).
+- Respons disusun sendiri, bukan lewat `storage::response`, karena penyaji bawaan menambahkan
+  `Content-Security-Policy: sandbox` yang membuat penampil PDF peramban menolak menggambar halaman.
+- Hanya PDF, gambar, TXT, dan CSV yang ditandai `previewable()`. Berkas kantor tetap bisa diunduh,
+  dan antarmuka menampilkan ajakan mengunduh alih-alih bingkai kosong.
 
 ## 5. Kuis
 

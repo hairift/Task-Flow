@@ -168,8 +168,8 @@ export default function Dashboard({ today, stats, upcoming, activity, documents 
                             >
                                 <span className="mt-0.5 flex size-[18px] shrink-0 items-center justify-center rounded-[5px] border border-ink-400/40" />
                                 <div className="min-w-0 flex-1">
-                                    <p className="truncate text-[13px] font-semibold text-ink-900">{task.title}</p>
-                                    <p className="mt-1 truncate text-[11px] text-ink-400">
+                                    <p className="line-clamp-2 text-[13px] font-semibold text-ink-900">{task.title}</p>
+                                    <p className="mt-1 text-[11px] leading-relaxed text-ink-400">
                                         {task.courseName ?? 'Tanpa mata kuliah'}
                                         {task.dueLabel && (
                                             <span className={task.daysLeft !== null && task.daysLeft < 0 ? 'font-semibold text-danger' : ''}>

@@ -39,6 +39,46 @@ impl Document {
         }
     }
 
+    /// Berkas yang bisa ditampilkan langsung di peramban tanpa diunduh.
+    pub fn previewable(&self) -> bool {
+        matches!(self.kind(), "pdf" | "image" | "sheet") || {
+            let name = self.original_name.to_lowercase();
+
+            name.ends_with(".txt") || name.ends_with(".csv")
+        }
+    }
+
+    /// Tipe konten saat berkas disajikan untuk pratinjau.
+    ///
+    /// Sebagian peramban mengirim tipe generik saat mengunggah, jadi ekstensi
+    /// dipakai sebagai cadangan agar berkas tetap tampil, bukan terunduh.
+    pub fn preview_mime(&self) -> String {
+        let name = self.original_name.to_lowercase();
+
+        let fallback = if name.ends_with(".pdf") {
+            "application/pdf"
+        } else if name.ends_with(".png") {
+            "image/png"
+        } else if name.ends_with(".jpg") || name.ends_with(".jpeg") {
+            "image/jpeg"
+        } else if name.ends_with(".webp") {
+            "image/webp"
+        } else if name.ends_with(".gif") {
+            "image/gif"
+        } else if name.ends_with(".txt") {
+            "text/plain; charset=utf-8"
+        } else if name.ends_with(".csv") {
+            "text/csv; charset=utf-8"
+        } else {
+            "application/octet-stream"
+        };
+
+        match self.mime.as_deref() {
+            Some(mime) if !mime.is_empty() && mime != "application/octet-stream" => mime.to_owned(),
+            _ => fallback.to_owned(),
+        }
+    }
+
     /// Ukuran berkas dalam satuan yang mudah dibaca.
     pub fn human_size(&self) -> String {
         const KB: f64 = 1024.0;

@@ -241,10 +241,13 @@ ter-embed tanpa `cargo clean`.
 `database/seeders/mod.rs` membuat data contoh yang konsisten agar aplikasi langsung terlihat
 hidup:
 
-- 1 pengguna: **Arif Triyana** (`arif@taskflow.test` / `password`), semester 5, Teknik Informatika, target IP 3,75.
-- 5 mata kuliah dengan 16 komponen nilai (sebagian sudah dinilai, sebagian belum, agar rencana target punya arti).
+- 1 pengguna: **Arif Triyana** (`arif@taskflow.test` / `password`), semester 5, Teknik Informatika, target IP 4,00.
+- 5 mata kuliah dengan 17 komponen nilai. Semua komponen yang sudah dinilai berada di atas 85,
+  sehingga setiap mata kuliah berhuruf A dan IP semester tepat 4,00; sebagian UAS sengaja belum
+  dinilai agar rencana target tetap punya arti.
 - 11 tugas dengan tanggal relatif terhadap hari ini (ada yang lewat, hari ini, dan mendatang).
-- 2 berkas materi yang benar-benar ditulis ke disk lewat `storage::put`.
+- 3 berkas materi (satu PDF, dua TXT) yang benar-benar ditulis ke disk lewat `storage::put`.
+  PDF disematkan dari `database/seeders/files/panduan-oop.pdf` lewat `include_str!`.
 - 2 kuis berisi 4 dan 3 soal pilihan ganda beserta pembahasan.
 
 Tanggal relatif dihitung dari `laravel::time::today()`, jadi data contoh tetap relevan kapan pun

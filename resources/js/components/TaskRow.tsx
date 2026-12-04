@@ -38,7 +38,7 @@ export default function TaskRow({ task, showCourse = true, compact = false }: Ta
             <div className="min-w-0 flex-1">
                 <Link
                     href={`/tugas/${task.id}`}
-                    className={`block truncate text-[13px] font-semibold hover:text-brand ${
+                    className={`line-clamp-2 text-[13px] font-semibold hover:text-brand ${
                         done ? 'text-ink-400 line-through' : 'text-ink-900'
                     }`}
                 >

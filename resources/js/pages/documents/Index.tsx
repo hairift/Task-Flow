@@ -1,6 +1,7 @@
 import { Link, router } from '@inertiajs/react';
 import {
     Download,
+    Eye,
     File,
     FileImage,
     FileSpreadsheet,
@@ -23,6 +24,7 @@ interface DocumentCard {
     kind: string;
     size: string;
     originalName: string;
+    previewable: boolean;
     courseId: number | null;
     courseName: string | null;
     createdAt: string;
@@ -187,7 +189,24 @@ export default function DocumentsIndex({ documents, courses, filters, stats }: D
                                     <Link href={`/materi/${document.id}`} className="btn btn-secondary btn-sm flex-1 justify-center">
                                         Detail
                                     </Link>
-                                    <a href={`/materi/${document.id}/unduh`} className="btn btn-ghost btn-sm" title="Unduh">
+                                    {document.previewable && (
+                                        <a
+                                            href={`/materi/${document.id}/lihat`}
+                                            target="_blank"
+                                            rel="noreferrer"
+                                            className="btn btn-ghost btn-sm"
+                                            title="Pratinjau berkas"
+                                            aria-label="Pratinjau berkas"
+                                        >
+                                            <Eye className="size-3.5" />
+                                        </a>
+                                    )}
+                                    <a
+                                        href={`/materi/${document.id}/unduh`}
+                                        className="btn btn-ghost btn-sm"
+                                        title="Unduh"
+                                        aria-label="Unduh berkas"
+                                    >
                                         <Download className="size-3.5" />
                                     </a>
                                 </div>

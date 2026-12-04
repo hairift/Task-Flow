@@ -96,6 +96,7 @@ pub async fn index(user: Authenticated<User>, request: Request) -> laravel::Resu
                 "kind": document.kind(),
                 "size": document.human_size(),
                 "originalName": document.original_name,
+                "previewable": document.previewable(),
                 "courseId": document.course_id,
                 "courseName": document.course_id.and_then(|id| names.get(&id)).cloned(),
                 "createdAt": document.created_at.to_string(),
@@ -174,12 +175,63 @@ pub async fn show(user: Authenticated<User>, document: Document) -> laravel::Res
                 "size": document.human_size(),
                 "originalName": document.original_name,
                 "mime": document.mime,
+                "previewable": document.previewable(),
                 "createdAt": document.created_at.to_string(),
                 "createdLabel": civil_from_timestamp(&document.created_at.to_string()).long(),
             }),
             course => course.map(|course| json!({ "id": course.id, "name": course.name, "code": course.code })),
         },
     ))
+}
+
+/// Menyajikan berkas secara inline supaya bisa dipratinjau di peramban.
+///
+/// Respons disusun sendiri karena penyaji bawaan menambahkan CSP `sandbox`
+/// yang membuat penampil PDF peramban menolak menggambar halaman.
+pub async fn preview(
+    user: Authenticated<User>,
+    document: Document,
+) -> laravel::Result<laravel::axum::response::Response> {
+    use laravel::axum::body::Body;
+    use laravel::axum::http::{HeaderValue, header};
+
+    ensure_owner(document.user_id, user.id)?;
+
+    let body = storage::get(&document.path).await?;
+
+    let mut response = laravel::axum::response::Response::new(Body::from(body));
+
+    let headers = response.headers_mut();
+
+    if let Ok(value) = HeaderValue::try_from(document.preview_mime()) {
+        headers.insert(header::CONTENT_TYPE, value);
+    }
+
+    let name = ascii_filename(&document.original_name);
+
+    if let Ok(value) = HeaderValue::try_from(format!("inline; filename=\"{name}\"")) {
+        headers.insert(header::CONTENT_DISPOSITION, value);
+    }
+
+    headers.insert(
+        header::X_CONTENT_TYPE_OPTIONS,
+        HeaderValue::from_static("nosniff"),
+    );
+
+    Ok(response)
+}
+
+/// Nama berkas yang aman dipakai di header (hanya ASCII).
+fn ascii_filename(name: &str) -> String {
+    name.chars()
+        .map(|character| {
+            if character.is_ascii_graphic() && character != '"' {
+                character
+            } else {
+                '_'
+            }
+        })
+        .collect()
 }
 
 pub async fn download(user: Authenticated<User>, document: Document) -> laravel::Result<FileResponse> {

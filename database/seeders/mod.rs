@@ -20,7 +20,7 @@ pub async fn database() -> laravel::Result<()> {
         password: "password",
         semester: 5,
         study_program: "Teknik Informatika",
-        target_gpa: 3.75,
+        target_gpa: 4.0,
     })
     .await?;
 
@@ -44,43 +44,43 @@ fn date_in(days: i64) -> Date {
 async fn seed_courses(user: &User) -> laravel::Result<Vec<Course>> {
     let rows = [
         (
-            "Pemrograman Web Lanjut",
+            "Pemrograman Berorientasi Objek",
             "IF3221",
             3,
-            "Dr. Ratna Wulandari",
-            "Lab 3",
+            "Hilman Lesmana, S.T., M.S.F.",
+            "HUB-205",
             5,
         ),
         (
-            "Basis Data Terdistribusi",
+            "Sistem Basis Data",
             "IF3232",
             3,
-            "Agus Setiawan, M.Kom.",
-            "Ruang 2.4",
+            "Petrus Sokibi, S.Kom., M.Kom.",
+            "202",
             5,
         ),
         (
             "Analisis dan Desain Perangkat Lunak",
             "IF3111",
             3,
-            "Dr. Sinta Maharani",
-            "Ruang 1.2",
+            "Ridho Taufiq Subagio, S.T., M.Kom.",
+            "HUB-205",
             5,
         ),
         (
-            "Jaringan Komputer",
+            "Administrasi Jaringan",
             "IF3141",
             2,
-            "Bayu Prakoso, M.T.",
-            "Lab Jaringan",
+            "Unang Solihin, M.Kom.",
+            "202",
             5,
         ),
         (
             "Kecerdasan Buatan",
             "IF3271",
             3,
-            "Dr. Hendra Kusuma",
-            "Ruang 3.1",
+            "Marsani Asfi, S.Si., M.Si.",
+            "Auditorium",
             5,
         ),
     ];
@@ -107,23 +107,26 @@ async fn seed_courses(user: &User) -> laravel::Result<Vec<Course>> {
 }
 
 async fn seed_grades(courses: &[Course]) -> laravel::Result<()> {
-    let plan: [(usize, &str, GradeKind, i32, Option<f64>); 16] = [
-        (0, "Tugas 1", GradeKind::Assignment, 15, Some(88.0)),
-        (0, "Tugas 2", GradeKind::Assignment, 15, Some(92.0)),
-        (0, "Kuis", GradeKind::Quiz, 10, Some(85.0)),
-        (0, "UTS", GradeKind::Midterm, 25, Some(90.0)),
+    // Seluruh komponen yang sudah dinilai berada di atas 85 sehingga setiap
+    // mata kuliah berhuruf A dan IP semester genap 4,00.
+    let plan: [(usize, &str, GradeKind, i32, Option<f64>); 17] = [
+        (0, "Tugas 1", GradeKind::Assignment, 15, Some(90.0)),
+        (0, "Tugas 2", GradeKind::Assignment, 15, Some(94.0)),
+        (0, "Kuis", GradeKind::Quiz, 10, Some(88.0)),
+        (0, "UTS", GradeKind::Midterm, 25, Some(92.0)),
         (0, "UAS", GradeKind::Final, 35, None),
-        (1, "Tugas", GradeKind::Assignment, 20, Some(80.0)),
-        (1, "Kuis", GradeKind::Quiz, 15, Some(75.0)),
-        (1, "UTS", GradeKind::Midterm, 25, Some(78.0)),
+        (1, "Tugas", GradeKind::Assignment, 20, Some(89.0)),
+        (1, "Kuis", GradeKind::Quiz, 15, Some(87.0)),
+        (1, "UTS", GradeKind::Midterm, 25, Some(91.0)),
         (1, "UAS", GradeKind::Final, 40, None),
         (2, "Tugas Kelompok", GradeKind::Assignment, 25, Some(95.0)),
-        (2, "UTS", GradeKind::Midterm, 30, Some(88.0)),
+        (2, "UTS", GradeKind::Midterm, 30, Some(90.0)),
         (2, "UAS", GradeKind::Final, 45, None),
-        (3, "Praktikum", GradeKind::Practicum, 30, Some(86.0)),
-        (3, "UTS", GradeKind::Midterm, 30, Some(82.0)),
+        (3, "Praktikum", GradeKind::Practicum, 30, Some(92.0)),
+        (3, "UTS", GradeKind::Midterm, 30, Some(88.0)),
         (3, "UAS", GradeKind::Final, 40, None),
-        (4, "Proyek", GradeKind::Assignment, 40, Some(89.0)),
+        (4, "Proyek", GradeKind::Assignment, 40, Some(93.0)),
+        (4, "UTS", GradeKind::Midterm, 30, Some(90.0)),
     ];
 
     for (index, name, kind, weight, score) in plan {
@@ -160,7 +163,7 @@ async fn seed_tasks(user: &User, courses: &[Course]) -> laravel::Result<()> {
         ),
         (
             1,
-            "Latihan query distribusi dan sharding",
+            "Latihan query lanjutan dan indeks",
             3,
             TaskPriority::Normal,
             TaskStatus::Todo,
@@ -257,24 +260,35 @@ async fn seed_tasks(user: &User, courses: &[Course]) -> laravel::Result<()> {
 }
 
 async fn seed_documents(user: &User, courses: &[Course]) -> laravel::Result<()> {
-    let files = [
+    // Berkas contoh: satu PDF (bisa dipratinjau di peramban) dan dua catatan teks.
+    let files: [(usize, &str, &str, &str, &str, &str); 3] = [
         (
             0,
-            "Ringkasan Arsitektur MVC",
-            "Catatan kuliah pertemuan 9 tentang pemisahan tanggung jawab pada aplikasi web.",
-            "ringkasan-arsitektur-mvc.txt",
-            "Ringkasan Arsitektur MVC\n\nModel menyimpan data, View menampilkan, Controller mengatur alur.\n",
+            "Panduan Pilar OOP",
+            "Ringkasan empat pilar pemrograman berorientasi objek untuk persiapan UAS.",
+            "panduan-pilar-oop.pdf",
+            "application/pdf",
+            include_str!("files/panduan-oop.pdf"),
         ),
         (
             1,
             "Cheat Sheet Normalisasi",
             "Panduan singkat 1NF sampai BCNF beserta contoh tabel.",
             "cheat-sheet-normalisasi.txt",
+            "text/plain",
             "Normalisasi\n\n1NF: nilai atomik\n2NF: hilangkan ketergantungan parsial\n3NF: hilangkan ketergantungan transitif\nBCNF: setiap determinan adalah kunci kandidat\n",
+        ),
+        (
+            2,
+            "Ringkasan Arsitektur MVC",
+            "Catatan kuliah pertemuan 9 tentang pemisahan tanggung jawab pada aplikasi web.",
+            "ringkasan-arsitektur-mvc.txt",
+            "text/plain",
+            "Ringkasan Arsitektur MVC\n\nModel menyimpan data, View menampilkan, Controller mengatur alur.\n",
         ),
     ];
 
-    for (index, title, description, name, body) in files {
+    for (index, title, description, name, mime, body) in files {
         let path = format!("materi/{}/{}", user.id, name);
 
         storage::put(&path, body).await?;
@@ -286,7 +300,7 @@ async fn seed_documents(user: &User, courses: &[Course]) -> laravel::Result<()> 
             description,
             path,
             original_name: name,
-            mime: Some("text/plain".to_owned()),
+            mime: Some(mime.to_owned()),
             size: body.len() as i64,
         })
         .await?;
@@ -300,45 +314,40 @@ async fn seed_quizzes(user: &User, courses: &[Course]) -> laravel::Result<()> {
         user_id: user.id,
         course_id: courses[0].id,
         document_id: None,
-        title: "Dasar Routing dan Middleware",
-        description: "Latihan singkat sebelum UAS Pemrograman Web Lanjut.",
+        title: "Pilar OOP dan Pewarisan",
+        description: "Latihan singkat sebelum UAS Pemrograman Berorientasi Objek.",
     })
     .await?;
 
     let questions = [
         (
-            "Apa fungsi utama middleware pada aplikasi web?",
+            "Mekanisme menyembunyikan keadaan internal objek disebut?",
+            ["Enkapsulasi", "Pewarisan", "Polimorfisme", "Abstraksi"],
+            0,
+            "Enkapsulasi membatasi akses langsung ke field dan mewajibkan lewat method.",
+        ),
+        (
+            "Kelas turunan yang menimpa method induk dengan tanda tangan sama menerapkan?",
+            ["Overloading", "Overriding", "Komposisi", "Generik"],
+            1,
+            "Overriding mengganti perilaku method induk pada kelas turunan.",
+        ),
+        (
+            "Kata kunci untuk memanggil konstruktor induk pada banyak bahasa berorientasi objek adalah?",
+            ["this", "super", "static", "final"],
+            1,
+            "super merujuk ke kelas induk sehingga inisialisasi induk tetap berjalan.",
+        ),
+        (
+            "Keuntungan utama polimorfisme pada kode aplikasi adalah?",
             [
-                "Menyimpan data ke basis data",
-                "Menangani permintaan sebelum mencapai handler",
-                "Menggambar antarmuka",
-                "Menjalankan migrasi",
+                "Kode lebih cepat dikompilasi",
+                "Menghapus kebutuhan basis data",
+                "Menambah tipe baru tanpa mengubah pemanggil",
+                "Menghilangkan seluruh pengujian",
             ],
-            1,
-            "Middleware memeriksa atau mengubah permintaan sebelum diteruskan ke handler.",
-        ),
-        (
-            "Metode HTTP mana yang paling tepat untuk membuat data baru?",
-            ["GET", "POST", "HEAD", "OPTIONS"],
-            1,
-            "POST mengirim data baru ke server dan tidak idempoten.",
-        ),
-        (
-            "Apa tujuan utama migrasi basis data?",
-            [
-                "Mempercepat query",
-                "Mencatat versi skema",
-                "Menghapus indeks",
-                "Mengenkripsi tabel",
-            ],
-            1,
-            "Migrasi menyimpan riwayat perubahan skema agar bisa dijalankan berurutan.",
-        ),
-        (
-            "Status HTTP untuk permintaan yang berhasil dibuat adalah?",
-            ["200", "201", "301", "404"],
-            1,
-            "201 Created menandakan sumber daya baru berhasil dibuat.",
+            2,
+            "Pemanggil cukup bergantung pada antarmuka, bukan pada tiap implementasi.",
         ),
     ];
 
