@@ -338,6 +338,9 @@ Detail kolom, indeks, dan alasan pemilihannya: [docs/DATABASE.md](docs/DATABASE.
   belum mendukung `INSERT … RETURNING`.
 - **Jangan mengubah nama berkas migrasi** setelah dijalankan; nama berkas adalah identitas migrasi.
 - **Aset gambar** ada di `public/images` (dipakai aplikasi) dan `docs/assets` (dipakai dokumentasi).
+- **Skrip aset** ada di `scripts/`: `logo_transparent.py` membuat ulang logo transparan dari PNG
+  asli (latar dihapus lewat flood fill dari tepi, bukan per warna putih global, supaya wajah
+  maskot tetap utuh), dan `buat_pdf_contoh.py` membuat PDF contoh untuk seeder.
 
 ## Penulis
 
